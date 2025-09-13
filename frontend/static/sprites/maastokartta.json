@@ -1,0 +1,275 @@
+{
+  "SMjs": {
+    "height": 41,
+    "pixelRatio": 1,
+    "width": 33,
+    "x": 97,
+    "y": 89
+  },
+  "SRmm": {
+    "height": 37,
+    "pixelRatio": 1,
+    "width": 29,
+    "x": 0,
+    "y": 211
+  },
+  "Selop": {
+    "height": 10,
+    "pixelRatio": 1,
+    "width": 53,
+    "x": 169,
+    "y": 99
+  },
+  "Sesterak": {
+    "height": 22,
+    "pixelRatio": 1,
+    "width": 39,
+    "x": 130,
+    "y": 100
+  },
+  "Shm": {
+    "height": 57,
+    "pixelRatio": 1,
+    "width": 28,
+    "x": 32,
+    "y": 199
+  },
+  "Shmr": {
+    "height": 38,
+    "pixelRatio": 1,
+    "width": 25,
+    "x": 130,
+    "y": 194
+  },
+  "Skiva": {
+    "height": 27,
+    "pixelRatio": 1,
+    "width": 25,
+    "x": 98,
+    "y": 227
+  },
+  "Skivi": {
+    "height": 27,
+    "pixelRatio": 1,
+    "width": 25,
+    "x": 173,
+    "y": 32
+  },
+  "Skivt": {
+    "height": 25,
+    "pixelRatio": 1,
+    "width": 25,
+    "x": 148,
+    "y": 122
+  },
+  "Sksko": {
+    "height": 36,
+    "pixelRatio": 1,
+    "width": 43,
+    "x": 38,
+    "y": 68
+  },
+  "Sktli": {
+    "height": 52,
+    "pixelRatio": 1,
+    "width": 28,
+    "x": 81,
+    "y": 37
+  },
+  "Slahde": {
+    "height": 24,
+    "pixelRatio": 1,
+    "width": 23,
+    "x": 185,
+    "y": 59
+  },
+  "Slm": {
+    "height": 37,
+    "pixelRatio": 1,
+    "width": 41,
+    "x": 61,
+    "y": 0
+  },
+  "Slo_Slo": {
+    "height": 13,
+    "pixelRatio": 1,
+    "width": 11,
+    "x": 81,
+    "y": 89
+  },
+  "Smasto": {
+    "height": 66,
+    "pixelRatio": 1,
+    "width": 38,
+    "x": 0,
+    "y": 68
+  },
+  "Smu": {
+    "height": 21,
+    "pixelRatio": 1,
+    "width": 21,
+    "x": 109,
+    "y": 68
+  },
+  "Sni": {
+    "height": 18,
+    "pixelRatio": 1,
+    "width": 13,
+    "x": 60,
+    "y": 235
+  },
+  "Snt": {
+    "height": 52,
+    "pixelRatio": 1,
+    "width": 28,
+    "x": 60,
+    "y": 145
+  },
+  "Sportti": {
+    "height": 25,
+    "pixelRatio": 1,
+    "width": 17,
+    "x": 61,
+    "y": 37
+  },
+  "Spuu": {
+    "height": 41,
+    "pixelRatio": 1,
+    "width": 37,
+    "x": 60,
+    "y": 104
+  },
+  "Sratiekpois": {
+    "height": 36,
+    "pixelRatio": 1,
+    "width": 36,
+    "x": 102,
+    "y": 0
+  },
+  "Sslp": {
+    "height": 3,
+    "pixelRatio": 1,
+    "width": 25,
+    "x": 60,
+    "y": 253
+  },
+  "Ssm": {
+    "height": 50,
+    "pixelRatio": 1,
+    "width": 28,
+    "x": 88,
+    "y": 145
+  },
+  "Ssp": {
+    "height": 25,
+    "pixelRatio": 1,
+    "width": 25,
+    "x": 148,
+    "y": 147
+  },
+  "Stuli": {
+    "height": 68,
+    "pixelRatio": 1,
+    "width": 61,
+    "x": 0,
+    "y": 0
+  },
+  "Stvoimala": {
+    "height": 77,
+    "pixelRatio": 1,
+    "width": 32,
+    "x": 0,
+    "y": 134
+  },
+  "Svar": {
+    "height": 38,
+    "pixelRatio": 1,
+    "width": 38,
+    "x": 60,
+    "y": 197
+  },
+  "Svesikuoppa": {
+    "height": 35,
+    "pixelRatio": 1,
+    "width": 23,
+    "x": 162,
+    "y": 64
+  },
+  "Svesitorni": {
+    "height": 25,
+    "pixelRatio": 1,
+    "width": 25,
+    "x": 155,
+    "y": 172
+  },
+  "Svsn": {
+    "height": 65,
+    "pixelRatio": 1,
+    "width": 28,
+    "x": 32,
+    "y": 134
+  },
+  "avoin_metsamaa": {
+    "height": 32,
+    "pixelRatio": 1,
+    "width": 32,
+    "x": 109,
+    "y": 36
+  },
+  "hietikko": {
+    "height": 32,
+    "pixelRatio": 1,
+    "width": 32,
+    "x": 138,
+    "y": 0
+  },
+  "kaatopaikka": {
+    "height": 32,
+    "pixelRatio": 1,
+    "width": 32,
+    "x": 98,
+    "y": 195
+  },
+  "kivikko": {
+    "height": 32,
+    "pixelRatio": 1,
+    "width": 32,
+    "x": 116,
+    "y": 130
+  },
+  "mountain": {
+    "height": 16,
+    "pixelRatio": 1,
+    "width": 16,
+    "x": 38,
+    "y": 104
+  },
+  "puutarha": {
+    "height": 32,
+    "pixelRatio": 1,
+    "width": 32,
+    "x": 116,
+    "y": 162
+  },
+  "soistuma": {
+    "height": 32,
+    "pixelRatio": 1,
+    "width": 32,
+    "x": 130,
+    "y": 68
+  },
+  "suo_helppo": {
+    "height": 32,
+    "pixelRatio": 1,
+    "width": 32,
+    "x": 141,
+    "y": 32
+  },
+  "suo_vaikea": {
+    "height": 32,
+    "pixelRatio": 1,
+    "width": 32,
+    "x": 170,
+    "y": 0
+  }
+}

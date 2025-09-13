@@ -1,0 +1,3565 @@
+{
+  "version": 8,
+  "name": "maastokartta-ng",
+  "metadata": {
+    "maputnik:renderer": "mlgljs"
+  },
+  "center": [
+    21.645,
+    63.101
+  ],
+  "zoom": 11.35,
+  "sources": {
+    "taustakartta": {
+      "type": "vector",
+      "maxzoom": 14,
+      "tiles": []
+    },
+    "terrain-dem": {
+      "type": "raster-dem",
+      "tiles": [
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
+      ],
+      "encoding": "terrarium",
+      "tileSize": 256,
+      "maxzoom": 15
+    }
+  },
+  "sprite": "",
+  "glyphs": "https://tiles.stadiamaps.com/fonts/{fontstack}/{range}.pbf",
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "#e3f0df"
+      }
+    },
+    {
+      "id": "vesisto_alue",
+      "type": "fill",
+      "source": "taustakartta",
+      "source-layer": "vesisto_alue",
+      "paint": {
+        "fill-color": "#a3e3fa"
+      }
+    },
+    {
+      "id": "maasto_alue",
+      "type": "fill",
+      "source": "taustakartta",
+      "source-layer": "maasto_alue",
+      "filter": [
+        "match",
+        [
+          "get",
+          "kohdeluokka"
+        ],
+        [
+          33000,
+          35411,
+          35412,
+          35421,
+          35422,
+          34300,
+          34100,
+          34700,
+          38300,
+          38700,
+          39120,
+          39130,
+          38600,
+          35401,
+          35402
+        ],
+        true,
+        false
+      ],
+      "layout": {
+        "fill-sort-key": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "kohdeluokka"
+            ],
+            34700
+          ],
+          99,
+          0
+        ],
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          33000,
+          "#f1f4c7",
+          [
+            34100
+          ],
+          "#d1d1d1",
+          [
+            34300
+          ],
+          "#fcd87e",
+          [
+            35411
+          ],
+          "#e8ce7f",
+          [
+            35412
+          ],
+          "#cfe8d7",
+          [
+            35421
+          ],
+          "#e8ce7f",
+          [
+            35422
+          ],
+          "#cfe8d7",
+          [
+            35401
+          ],
+          "#e8ce7f",
+          [
+            35402
+          ],
+          "#cfe8d7",
+          [
+            39130
+          ],
+          "#fceed7",
+          [
+            34700
+          ],
+          "#d1d1d1",
+          [
+            38600
+          ],
+          "#ccf1ff",
+          [
+            38300
+          ],
+          "#c0e3ed",
+          [
+            38700
+          ],
+          "#ccf1ff",
+          [
+            39120
+          ],
+          "#fceed7",
+          "#ff00ee"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "taajamaalue",
+      "type": "fill",
+      "source": "taustakartta",
+      "source-layer": "maankaytto",
+      "minzoom": 6,
+      "maxzoom": 14,
+      "filter": [
+        "==",
+        "kohdeluokka",
+        40200
+      ],
+      "paint": {
+        "fill-color": "rgba(220,199,199,0.4)"
+      }
+    },
+    {
+      "id": "maankaytto",
+      "type": "fill",
+      "source": "taustakartta",
+      "source-layer": "maankaytto",
+      "filter": [
+        "match",
+        [
+          "get",
+          "kohdeluokka"
+        ],
+        [
+          32111,
+          32112,
+          32113,
+          32300,
+          32500,
+          32611,
+          32200,
+          32612,
+          32800,
+          32900,
+          33100,
+          34300,
+          38900
+        ],
+        true,
+        false
+      ],
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            32111,
+            32112,
+            32300,
+            32500
+          ],
+          "#f1f4c7",
+          32113,
+          "#cfb873",
+          32611,
+          "#fae196",
+          32200,
+          "#a0cd92",
+          32612,
+          "#eef6e0",
+          32900,
+          "#c0e6a4",
+          33100,
+          "#e4faa3",
+          32800,
+          "#f2eea4",
+          34300,
+          "#fcd87e",
+          38900,
+          "#f2efe4",
+          "#FF00ee"
+        ]
+      }
+    },
+    {
+      "id": "maasto_poi_kallio",
+      "type": "circle",
+      "source": "taustakartta",
+      "source-layer": "maasto_piste",
+      "filter": [
+        "==",
+        [
+          "get",
+          "kohdeluokka"
+        ],
+        34100
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "circle-radius": [
+          "interpolate",
+          [
+            "exponential",
+            1.55
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          4,
+          20,
+          50
+        ],
+        "circle-color": "#d1d1d1"
+      }
+    },
+    {
+      "id": "maasto_kivikko",
+      "type": "fill",
+      "source": "taustakartta",
+      "source-layer": "maasto_alue",
+      "minzoom": 13,
+      "filter": [
+        "match",
+        [
+          "get",
+          "kohdeluokka"
+        ],
+        [
+          34700,
+          38600
+        ],
+        true,
+        false
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-pattern": "kivikko",
+        "fill-opacity": 0.5
+      }
+    },
+    {
+      "id": "maasto_suot",
+      "type": "fill",
+      "source": "taustakartta",
+      "source-layer": "maasto_alue",
+      "minzoom": 13,
+      "filter": [
+        "match",
+        [
+          "get",
+          "kohdeluokka"
+        ],
+        [
+          35411,
+          35412,
+          35421,
+          35422
+        ],
+        true,
+        false
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-pattern": [
+          "match",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            35411,
+            35412
+          ],
+          "suo_helppo",
+          [
+            35421,
+            35422
+          ],
+          "suo_vaikea",
+          ""
+        ],
+        "fill-opacity": 0.5
+      }
+    },
+    {
+      "id": "maasto_other",
+      "type": "fill",
+      "source": "taustakartta",
+      "source-layer": "maasto_alue",
+      "minzoom": 13,
+      "filter": [
+        "match",
+        [
+          "get",
+          "kohdeluokka"
+        ],
+        [
+          34300,
+          35300,
+          35411,
+          35412,
+          35421,
+          35422,
+          39110,
+          39130
+        ],
+        true,
+        false
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-pattern": [
+          "match",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            34300
+          ],
+          "hietikko",
+          [
+            35300,
+            39130
+          ],
+          "soistuma",
+          [
+            39110
+          ],
+          "avoin_metsamaa",
+          ""
+        ],
+        "fill-opacity": 1
+      }
+    },
+    {
+      "id": "maankaytto_pattern",
+      "type": "fill",
+      "source": "taustakartta",
+      "source-layer": "maankaytto",
+      "minzoom": 13,
+      "filter": [
+        "match",
+        [
+          "get",
+          "kohdeluokka"
+        ],
+        [
+          32111,
+          32112,
+          32300,
+          32500,
+          32612,
+          34300
+        ],
+        true,
+        false
+      ],
+      "paint": {
+        "fill-pattern": [
+          "match",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            32111,
+            32112
+          ],
+          "hietikko",
+          [
+            32300
+          ],
+          "kaatopaikka",
+          [
+            32500
+          ],
+          "kivikko",
+          [
+            32612
+          ],
+          "puutarha",
+          [
+            34300
+          ],
+          "hietikko",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "vesisto_ojat",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "vesisto_viiva",
+      "paint": {
+        "line-color": "#1492cc",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.55
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.5,
+          20,
+          15
+        ]
+      }
+    },
+    {
+      "id": "liikenne_alue",
+      "type": "fill",
+      "source": "taustakartta",
+      "source-layer": "liikenne",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "Polygon"
+        ],
+        [
+          "match",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            32421
+          ],
+          true,
+          false
+        ]
+      ],
+      "layout": {},
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            32421
+          ],
+          "#edc39c",
+          "hsl(0,0%,80%)"
+        ],
+        "fill-outline-color": [
+          "match",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            32421
+          ],
+          "#d4ad8c",
+          "hsla(360, 100%, 100%, 0)"
+        ]
+      }
+    },
+    {
+      "id": "maankaytto_reuna",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "maastoaluereuna",
+      "filter": [
+        "all",
+        [
+          "in",
+          [
+            "get",
+            "kartografinenluokka"
+          ],
+          [
+            "literal",
+            [
+              32111,
+              32112,
+              32113,
+              32200,
+              32300,
+              32500,
+              32611,
+              32612,
+              32800,
+              33100
+            ]
+          ]
+        ],
+        [
+          "==",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          30211
+        ]
+      ],
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "kartografinenluokka"
+          ],
+          [
+            32111,
+            32112,
+            32200,
+            32300,
+            32500
+          ],
+          "#404040",
+          32611,
+          "#989478",
+          32612,
+          "#eef6e0",
+          33100,
+          "#404040",
+          32800,
+          "#aeb07e",
+          "#ff0000"
+        ],
+        "line-width": 1
+      }
+    },
+    {
+      "id": "syvyys_esikatselu",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "korkeus",
+      "minzoom": 10,
+      "maxzoom": 14,
+      "filter": [
+        "==",
+        [
+          "get",
+          "kohdeluokka"
+        ],
+        54100
+      ],
+      "paint": {
+        "line-color": "#5cb6e6",
+        "line-width": 1,
+        "line-opacity": 0.7
+      }
+    },
+    {
+      "id": "syvyys_apuviiva",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "korkeus",
+      "minzoom": 14,
+      "maxzoom": 20,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          54100
+        ]
+      ],
+      "paint": {
+        "line-color": "#5cb6e6",
+        "line-width": 1,
+        "line-dasharray": [
+          10,
+          2
+        ],
+        "line-opacity": 0.7
+      }
+    },
+    {
+      "id": "syvyys_viiva",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "korkeus",
+      "minzoom": 14,
+      "maxzoom": 20,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          54100
+        ],
+        [
+          "==",
+          [
+            "%",
+            [
+              "get",
+              "syvyysarvo"
+            ],
+            5000
+          ],
+          0
+        ]
+      ],
+      "paint": {
+        "line-color": "#5cb6e6",
+        "line-width": 1,
+        "line-opacity": 0.7
+      }
+    },
+    {
+      "id": "syvyys_paaviiva",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "korkeus",
+      "minzoom": 14,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          54100
+        ],
+        [
+          "==",
+          [
+            "%",
+            [
+              "get",
+              "syvyysarvo"
+            ],
+            20000
+          ],
+          0
+        ]
+      ],
+      "paint": {
+        "line-color": "#5cb6e6",
+        "line-width": 2,
+        "line-opacity": 0.7
+      }
+    },
+    {
+      "id": "syvyys_arvo",
+      "type": "symbol",
+      "source": "taustakartta",
+      "source-layer": "korkeus",
+      "filter": [
+        "all",
+        [
+          "has",
+          "syvyysarvo"
+        ],
+        [
+          "==",
+          [
+            "%",
+            [
+              "get",
+              "syvyysarvo"
+            ],
+            20000
+          ],
+          0
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "to-string",
+          [
+            "/",
+            [
+              "get",
+              "syvyysarvo"
+            ],
+            1000
+          ]
+        ],
+        "text-font": [
+          "Roboto Medium"
+        ],
+        "symbol-placement": "line",
+        "text-size": 14.666674
+      },
+      "paint": {
+        "text-color": "#5cb6e6",
+        "text-halo-color": "#fff",
+        "text-halo-width": 1,
+        "text-halo-blur": 1
+      }
+    },
+    {
+      "id": "korkeus_alue",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "korkeus",
+      "minzoom": 8,
+      "maxzoom": 10,
+      "layout": {
+        "visibility": "none"
+      },
+      "paint": {
+        "line-color": "#9a7145",
+        "line-width": 1,
+        "line-opacity": 0.7
+      }
+    },
+    {
+      "id": "korkeus_esikatselu",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "korkeus",
+      "minzoom": 9,
+      "maxzoom": 13,
+      "filter": [
+        "==",
+        [
+          "get",
+          "kohdeluokka"
+        ],
+        52100
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "#9a7145",
+        "line-width": 1.5,
+        "line-opacity": 0.7
+      }
+    },
+    {
+      "id": "korkeus_esikatselu_paaviiva",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "korkeus",
+      "minzoom": 9,
+      "maxzoom": 13,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          52100
+        ],
+        [
+          "==",
+          [
+            "%",
+            [
+              "get",
+              "korkeus"
+            ],
+            20
+          ],
+          0
+        ]
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "#9a7145",
+        "line-opacity": 0.7,
+        "line-width": 0.5
+      }
+    },
+    {
+      "id": "korkeus_esikatselu_arvo",
+      "type": "symbol",
+      "source": "taustakartta",
+      "source-layer": "korkeus",
+      "minzoom": 12,
+      "maxzoom": 13,
+      "filter": [
+        "==",
+        [
+          "%",
+          [
+            "get",
+            "korkeus"
+          ],
+          20
+        ],
+        0
+      ],
+      "layout": {
+        "text-field": [
+          "to-string",
+          [
+            "get",
+            "korkeus"
+          ]
+        ],
+        "text-font": [
+          "Roboto Medium"
+        ],
+        "symbol-placement": "line",
+        "text-size": 14.666674
+      },
+      "paint": {
+        "text-color": "#9a7145",
+        "text-halo-color": "#fff",
+        "text-halo-width": 1,
+        "text-halo-blur": 1
+      }
+    },
+    {
+      "id": "korkeus_apuviiva",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "korkeus",
+      "minzoom": 13,
+      "maxzoom": 20,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          52100
+        ],
+        [
+          "==",
+          [
+            "%",
+            [
+              "get",
+              "korkeusarvo"
+            ],
+            5000
+          ],
+          2500
+        ]
+      ],
+      "paint": {
+        "line-color": "#9a7145",
+        "line-width": 1,
+        "line-dasharray": [
+          10,
+          2
+        ],
+        "line-opacity": 0.7
+      }
+    },
+    {
+      "id": "korkeus_viiva",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "korkeus",
+      "minzoom": 13,
+      "maxzoom": 20,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          52100
+        ],
+        [
+          "==",
+          [
+            "%",
+            [
+              "get",
+              "korkeusarvo"
+            ],
+            5000
+          ],
+          0
+        ]
+      ],
+      "paint": {
+        "line-color": "#9a7145",
+        "line-width": 1.5,
+        "line-opacity": 0.7
+      }
+    },
+    {
+      "id": "korkeus_paaviiva",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "korkeus",
+      "minzoom": 13,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          52100
+        ],
+        [
+          "==",
+          [
+            "%",
+            [
+              "get",
+              "korkeusarvo"
+            ],
+            20000
+          ],
+          0
+        ]
+      ],
+      "paint": {
+        "line-color": "#9a7145",
+        "line-width": 2,
+        "line-opacity": 0.7
+      }
+    },
+    {
+      "id": "korkeus_arvo",
+      "type": "symbol",
+      "source": "taustakartta",
+      "source-layer": "korkeus",
+      "filter": [
+        "all",
+        [
+          "has",
+          "korkeusarvo"
+        ],
+        [
+          "==",
+          [
+            "%",
+            [
+              "get",
+              "korkeusarvo"
+            ],
+            20000
+          ],
+          0
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "to-string",
+          [
+            "/",
+            [
+              "get",
+              "korkeusarvo"
+            ],
+            1000
+          ]
+        ],
+        "text-font": [
+          "Roboto Medium"
+        ],
+        "symbol-placement": "line",
+        "text-size": 14.666674
+      },
+      "paint": {
+        "text-color": "#9a7145",
+        "text-halo-color": "#fff",
+        "text-halo-width": 1,
+        "text-halo-blur": 1
+      }
+    },
+    {
+      "id": "maasto_viiva_jyrkanne",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "maasto_viiva",
+      "filter": [
+        "any",
+        [
+          "==",
+          "kohdeluokka",
+          34400
+        ],
+        [
+          "==",
+          "kohdeluokka",
+          34500
+        ]
+      ],
+      "paint": {
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.55
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.75,
+          20,
+          30
+        ],
+        "line-color": "#666"
+      }
+    },
+    {
+      "id": "maasto_viiva_jyrkanne_pykala",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "maasto_viiva",
+      "minzoom": 14,
+      "filter": [
+        "any",
+        [
+          "==",
+          "kohdeluokka",
+          34400
+        ]
+      ],
+      "paint": {
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.55
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.75,
+          20,
+          30
+        ],
+        "line-color": "#666",
+        "line-offset": [
+          "interpolate",
+          [
+            "exponential",
+            1.55
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.75,
+          20,
+          30
+        ],
+        "line-dasharray": [
+          0.1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "lentokentta_alue",
+      "type": "fill",
+      "source": "taustakartta",
+      "source-layer": "liikenne",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "Polygon"
+        ],
+        [
+          "match",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            32411,
+            32412,
+            32413,
+            32414,
+            32415,
+            32416,
+            32417,
+            32418,
+            32441,
+            32442
+          ],
+          true,
+          false
+        ]
+      ],
+      "layout": {},
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            32411,
+            32412
+          ],
+          "#c98983",
+          [
+            32413,
+            32415,
+            32416,
+            32441,
+            32442
+          ],
+          "#eae7dd",
+          [
+            32414,
+            32417,
+            32418
+          ],
+          "#f2efe4",
+          "hsl(0,0%,80%)"
+        ],
+        "fill-outline-color": [
+          "match",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            32441,
+            32442
+          ],
+          "#c8c4c5",
+          "hsla(360, 100%, 100%, 0)"
+        ]
+      }
+    },
+    {
+      "id": "lentokentta_viiva_halo",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "liikenne",
+      "filter": [
+        "any",
+        [
+          "==",
+          "kohdeluokka",
+          32431
+        ],
+        [
+          "==",
+          "kohdeluokka",
+          32432
+        ]
+      ],
+      "paint": {
+        "line-width": 7,
+        "line-color": "#c8c4c5"
+      }
+    },
+    {
+      "id": "lentokentta_viiva",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "liikenne",
+      "filter": [
+        "any",
+        [
+          "==",
+          "kohdeluokka",
+          32431
+        ],
+        [
+          "==",
+          "kohdeluokka",
+          32432
+        ]
+      ],
+      "paint": {
+        "line-width": 6,
+        "line-color": "#fde9db"
+      }
+    },
+    {
+      "id": "maastoaluereuna",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "maastoaluereuna",
+      "filter": [
+        "all",
+        [
+          "in",
+          "kartografinenluokka",
+          32200,
+          32300,
+          32411,
+          32412,
+          32413,
+          32414,
+          32415,
+          32416,
+          32417,
+          32418,
+          33100
+        ],
+        [
+          "==",
+          "kohdeluokka",
+          30211
+        ]
+      ],
+      "paint": {
+        "line-color": "#c8c4c5",
+        "line-width": 0.5
+      }
+    },
+    {
+      "id": "keinotekoinen_rantaviiva",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "maastoaluereuna",
+      "filter": [
+        "==",
+        "kohdeluokka",
+        30100
+      ],
+      "paint": {
+        "line-color": "#c8c4c5",
+        "line-width": 0.5
+      }
+    },
+    {
+      "id": "vesisto_alue_reuna",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "maastoaluereuna",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          30211
+        ],
+        [
+          "in",
+          [
+            "get",
+            "kartografinenluokka"
+          ],
+          [
+            "literal",
+            [
+              36200,
+              36211
+            ]
+          ]
+        ]
+      ],
+      "paint": {
+        "line-color": "#3095ba",
+        "line-width": 1
+      }
+    },
+    {
+      "id": "rakennus",
+      "type": "fill",
+      "source": "taustakartta",
+      "source-layer": "rakennus",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            42210,
+            42211,
+            42212
+          ],
+          "#947a69",
+          [
+            42230,
+            42231,
+            42232
+          ],
+          "#f7c273",
+          [
+            42220,
+            42221,
+            42222,
+            42270,
+            42250,
+            42251,
+            42252
+          ],
+          "#a38db8",
+          "#c1c1c1"
+        ],
+        "fill-outline-color": "#404040",
+        "fill-opacity": 1
+      }
+    },
+    {
+      "id": "rakennus_reuna",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "rakennus",
+      "paint": {
+        "line-color": "#404040",
+        "line-width": 2
+      }
+    },
+    {
+      "id": "tiet_talvitiet_left",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "liikenne",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "LineString"
+        ],
+        [
+          "in",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            "literal",
+            [
+              12312
+            ]
+          ]
+        ]
+      ],
+      "paint": {
+        "line-color": "#232323",
+        "line-dasharray": [
+          8.5,
+          4.5
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15,
+          1,
+          20,
+          1
+        ],
+        "line-offset": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15,
+          -1.5,
+          20,
+          -3
+        ],
+        "line-opacity": 0.7
+      }
+    },
+    {
+      "id": "tiet_talvitiet_right",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "liikenne",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "LineString"
+        ],
+        [
+          "in",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            "literal",
+            [
+              12312
+            ]
+          ]
+        ]
+      ],
+      "paint": {
+        "line-color": "#232323",
+        "line-dasharray": [
+          8.5,
+          4.5
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15,
+          1,
+          20,
+          1
+        ],
+        "line-offset": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15,
+          1.5,
+          20,
+          3
+        ],
+        "line-opacity": 0.7
+      }
+    },
+    {
+      "id": "tiet_kevyt_liikenne",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "liikenne",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "LineString"
+        ],
+        [
+          "in",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            "literal",
+            [
+              12314
+            ]
+          ]
+        ]
+      ],
+      "layout": {},
+      "paint": {
+        "line-color": "#232323",
+        "line-dasharray": [
+          8.5,
+          2.5
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.55
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.5,
+          20,
+          15
+        ],
+        "line-opacity": 0.8
+      }
+    },
+    {
+      "id": "tiet_ajopolut",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "liikenne",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "LineString"
+        ],
+        [
+          "in",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            "literal",
+            [
+              12316
+            ]
+          ]
+        ]
+      ],
+      "layout": {},
+      "paint": {
+        "line-color": "#232323",
+        "line-dasharray": [
+          6.5,
+          2.5
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.45
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.5,
+          20,
+          15
+        ],
+        "line-opacity": 0.8
+      }
+    },
+    {
+      "id": "tiet_polut",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "liikenne",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "LineString"
+        ],
+        [
+          "in",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            "literal",
+            [
+              12313
+            ]
+          ]
+        ]
+      ],
+      "layout": {},
+      "paint": {
+        "line-color": "#232323",
+        "line-dasharray": [
+          8.0,
+          3.0
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.55
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.25,
+          20,
+          10
+        ],
+        "line-opacity": 0.8
+      }
+    },
+    {
+      "id": "tiet_polut_pitkospuut",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "liikenne",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "LineString"
+        ],
+        [
+          "in",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            "literal",
+            [
+              12313
+            ]
+          ]
+        ],
+        [
+          "==",
+          [
+            "get",
+            "paallyste"
+          ],
+          [
+            "literal",
+            2
+          ]
+        ]
+      ],
+      "layout": {},
+      "paint": {
+        "line-color": "#232323",
+        "line-dasharray": [
+          0,
+          0.2,
+          0.16666,
+          0.8
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.45
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.75,
+          20,
+          30
+        ],
+        "line-opacity": 0.8
+      }
+    },
+    {
+      "id": "tiet_ajotie",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "liikenne",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "LineString"
+        ],
+        [
+          "in",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            "literal",
+            [
+              12141
+            ]
+          ]
+        ]
+      ],
+      "layout": {},
+      "paint": {
+        "line-color": "#919191",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.55
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          1,
+          20,
+          15
+        ],
+        "line-opacity": 1
+      }
+    },
+    {
+      "id": "tiet_reuna",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "liikenne",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "LineString"
+        ],
+        [
+          "in",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            "literal",
+            [
+              12111,
+              12112,
+              12121,
+              12122,
+              12131,
+              12132
+            ]
+          ]
+        ],
+        [
+          "\u003E=",
+          [
+            "get",
+            "tasosijainti"
+          ],
+          0
+        ]
+      ],
+      "layout": {
+        "visibility": "none"
+      },
+      "paint": {
+        "line-color": "#232323",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.55
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          2.5,
+          20,
+          40
+        ],
+        "line-opacity": 0.7
+      }
+    },
+    {
+      "id": "tiet_paallystamaton",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "liikenne",
+      "minzoom": 11,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "LineString"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "paallyste"
+          ],
+          1
+        ],
+        [
+          "\u003E=",
+          [
+            "get",
+            "tasosijainti"
+          ],
+          0
+        ],
+        [
+          "in",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            "literal",
+            [
+              12111,
+              12112,
+              12121,
+              12122,
+              12131,
+              12132
+            ]
+          ]
+        ]
+      ],
+      "layout": {
+        "line-cap": "round"
+      },
+      "paint": {
+        "line-color": "#a09582",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.55
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          1.5,
+          20,
+          30
+        ],
+        "line-opacity": 1
+      }
+    },
+    {
+      "id": "tiet_paallystetty",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "liikenne",
+      "minzoom": 11,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "LineString"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "paallyste"
+          ],
+          2
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "tasosijainti"
+          ],
+          -11
+        ],
+        [
+          "in",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            "literal",
+            [
+              12111,
+              12112,
+              12121,
+              12122,
+              12131,
+              12132
+            ]
+          ]
+        ]
+      ],
+      "layout": {
+        "line-cap": "round"
+      },
+      "paint": {
+        "line-color": "#bf6f6f",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.55
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          1.5,
+          20,
+          30
+        ],
+        "line-opacity": 1
+      }
+    },
+    {
+      "id": "tiet_esikatselu",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "liikenne",
+      "maxzoom": 11,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "LineString"
+        ],
+        [
+          "in",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            "literal",
+            [
+              12111,
+              12112,
+              12121,
+              12122,
+              12131,
+              12132
+            ]
+          ]
+        ]
+      ],
+      "layout": {
+        "line-cap": "round"
+      },
+      "paint": {
+        "line-color": "#bf6f6f",
+        "line-width": 3,
+        "line-opacity": 1
+      }
+    },
+    {
+      "id": "tiet_vesivaylat",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "liikenne",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "LineString"
+        ],
+        [
+          "match",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            16511,
+            16512
+          ],
+          true,
+          false
+        ]
+      ],
+      "layout": {},
+      "paint": {
+        "line-color": "#999",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.55
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.5,
+          20,
+          10
+        ],
+        "line-dasharray": [
+          6,
+          8
+        ]
+      }
+    },
+    {
+      "id": "tiet_lossi",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "liikenne",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "LineString"
+        ],
+        [
+          "match",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            12151,
+            12152
+          ],
+          true,
+          false
+        ]
+      ],
+      "layout": {},
+      "paint": {
+        "line-color": "#cc4d00",
+        "line-dasharray": [
+          6,
+          8
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.55
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          1.5,
+          20,
+          20
+        ]
+      }
+    },
+    {
+      "id": "tiet_rautatie_reuna",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "liikenne",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "LineString"
+        ],
+        [
+          "match",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            14111,
+            14110,
+            14112,
+            14131,
+            14121
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "tasosijainti"
+          ],
+          [
+            0
+          ],
+          true,
+          false
+        ]
+      ],
+      "layout": {},
+      "paint": {
+        "line-color": "#404040",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          3,
+          14,
+          4
+        ]
+      }
+    },
+    {
+      "id": "tiet_rautatie_taytto",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "liikenne",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "LineString"
+        ],
+        [
+          "match",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            14111,
+            14110,
+            14112,
+            14131,
+            14121
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "tasosijainti"
+          ],
+          [
+            0
+          ],
+          true,
+          false
+        ]
+      ],
+      "layout": {},
+      "paint": {
+        "line-color": "#f2f2f2",
+        "line-dasharray": [
+          4,
+          3
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          2,
+          10,
+          3
+        ]
+      }
+    },
+    {
+      "id": "rakennelmat",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "rakennelma",
+      "filter": [
+        "any",
+        [
+          "==",
+          "kohdeluokka",
+          45700
+        ],
+        [
+          "==",
+          "kohdeluokka",
+          45111
+        ],
+        [
+          "==",
+          "kohdeluokka",
+          45112
+        ],
+        [
+          "==",
+          "kohdeluokka",
+          44500
+        ]
+      ],
+      "paint": {
+        "line-color": "#404040",
+        "line-width": 1.5,
+        "line-opacity": 1
+      }
+    },
+    {
+      "id": "rakennelmat_aita",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "rakennelma",
+      "minzoom": 11,
+      "filter": [
+        "in",
+        [
+          "get",
+          "kohdeluokka"
+        ],
+        [
+          "literal",
+          [
+            44211,
+            44213
+          ]
+        ]
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "#232323",
+        "line-width": 1.5,
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.4,
+          14,
+          1
+        ]
+      }
+    },
+    {
+      "id": "rakennelmat_aita_symbolit",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "rakennelma",
+      "minzoom": 11,
+      "filter": [
+        "in",
+        [
+          "get",
+          "kohdeluokka"
+        ],
+        [
+          "literal",
+          [
+            44211,
+            44213
+          ]
+        ]
+      ],
+      "paint": {
+        "line-color": "#232323",
+        "line-width": 6,
+        "line-offset": 0,
+        "line-dasharray": [
+          0.2,
+          0.2,
+          0.2,
+          2
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.4,
+          14,
+          1
+        ]
+      }
+    },
+    {
+      "id": "rakennelmat_sahko",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "rakennelma",
+      "minzoom": 9,
+      "filter": [
+        "in",
+        [
+          "get",
+          "kohdeluokka"
+        ],
+        [
+          "literal",
+          [
+            22311,
+            22312
+          ]
+        ]
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "#4d6c80",
+        "line-width": 1.5
+      }
+    },
+    {
+      "id": "rakennelmat_sahko_esikatselu_symboli",
+      "type": "symbol",
+      "source": "taustakartta",
+      "source-layer": "rakennelma",
+      "minzoom": 9,
+      "maxzoom": 14,
+      "filter": [
+        "in",
+        [
+          "get",
+          "kohdeluokka"
+        ],
+        [
+          "literal",
+          [
+            22311,
+            22312
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": "Z",
+        "text-font": [
+          "Roboto Medium"
+        ],
+        "symbol-placement": "line",
+        "text-size": 18.666676,
+        "symbol-spacing": 100,
+        "visibility": "visible"
+      },
+      "paint": {
+        "text-color": "#4d6c80"
+      }
+    },
+    {
+      "id": "rakennelmat_sahko_symboli",
+      "type": "symbol",
+      "source": "taustakartta",
+      "source-layer": "symboli",
+      "filter": [
+        "in",
+        [
+          "get",
+          "kohdeluokka"
+        ],
+        [
+          "literal",
+          [
+            22392,
+            22394,
+            22395
+          ]
+        ]
+      ],
+      "layout": {
+        "text-font": [
+          "Roboto Bold"
+        ],
+        "text-field": "Z",
+        "text-size": [
+          "interpolate",
+          [
+            "exponential",
+            1.55
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.5,
+          15,
+          20
+        ],
+        "text-allow-overlap": true,
+        "text-ignore-placement": true,
+        "text-rotate": [
+          "+",
+          90,
+          [
+            "/",
+            [
+              "*",
+              [
+                "get",
+                "suunta"
+              ],
+              180,
+              -0.0001
+            ],
+            [
+              "pi"
+            ]
+          ]
+        ],
+        "visibility": "visible"
+      },
+      "paint": {
+        "text-color": "#4d6c80"
+      }
+    },
+    {
+      "id": "rakennelmat_symboli",
+      "type": "symbol",
+      "source": "taustakartta",
+      "source-layer": "rakennelma",
+      "minzoom": 11,
+      "filter": [
+        "in",
+        [
+          "get",
+          "kohdeluokka"
+        ],
+        [
+          "literal",
+          [
+            22100,
+            22392,
+            45200
+          ]
+        ]
+      ],
+      "layout": {
+        "icon-image": [
+          "match",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          22100,
+          "Smu",
+          22392,
+          "Sslp",
+          45200,
+          "Sportti",
+          ""
+        ],
+        "icon-size": [
+          "interpolate",
+          [
+            "exponential",
+            2.0
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.5,
+          20,
+          1
+        ],
+        "icon-allow-overlap": true,
+        "icon-rotate": [
+          "/",
+          [
+            "*",
+            [
+              "get",
+              "suunta"
+            ],
+            180,
+            -0.0001
+          ],
+          [
+            "pi"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "symbolit",
+      "type": "symbol",
+      "source": "taustakartta",
+      "source-layer": "symboli",
+      "filter": [
+        "in",
+        [
+          "get",
+          "kohdeluokka"
+        ],
+        [
+          "literal",
+          [
+            32191,
+            32291,
+            32710,
+            32713,
+            32714,
+            32891,
+            38991
+          ]
+        ]
+      ],
+      "layout": {
+        "icon-image": [
+          "match",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          32191,
+          "Selop",
+          32291,
+          "Shmr",
+          32710,
+          "Shm",
+          32713,
+          "Slm",
+          32714,
+          "Ssm",
+          32891,
+          "Sni",
+          38991,
+          "Svar",
+          ""
+        ],
+        "icon-size": [
+          "interpolate",
+          [
+            "exponential",
+            1.55
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.5,
+          20,
+          1
+        ],
+        "icon-allow-overlap": true
+      }
+    },
+    {
+      "id": "este",
+      "type": "symbol",
+      "source": "taustakartta",
+      "source-layer": "symboli",
+      "filter": [
+        "in",
+        [
+          "get",
+          "kohdeluokka"
+        ],
+        [
+          "literal",
+          [
+            12200
+          ]
+        ]
+      ],
+      "layout": {
+        "text-font": [
+          "Roboto Bold"
+        ],
+        "text-field": "X",
+        "text-size": [
+          "interpolate",
+          [
+            "exponential",
+            1.55
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.5,
+          15,
+          20
+        ],
+        "text-allow-overlap": true,
+        "text-ignore-placement": true,
+        "text-rotate": [
+          "+",
+          90,
+          [
+            "/",
+            [
+              "*",
+              [
+                "get",
+                "suunta"
+              ],
+              180,
+              -0.0001
+            ],
+            [
+              "pi"
+            ]
+          ]
+        ],
+        "visibility": "visible",
+        "text-anchor": "center",
+        "text-justify": "center",
+        "text-offset": [
+          0,
+          0.1
+        ]
+      },
+      "paint": {
+        "text-color": "#999"
+      }
+    },
+    {
+      "id": "vesi_virtaus",
+      "type": "symbol",
+      "source": "taustakartta",
+      "source-layer": "symboli",
+      "filter": [
+        "in",
+        [
+          "get",
+          "kohdeluokka"
+        ],
+        [
+          "literal",
+          [
+            36392,
+            36393
+          ]
+        ]
+      ],
+      "layout": {
+        "icon-image": "Svsn",
+        "icon-size": [
+          "interpolate",
+          [
+            "exponential",
+            1.55
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.5,
+          20,
+          1
+        ],
+        "icon-anchor": "center",
+        "icon-allow-overlap": true,
+        "icon-rotate": [
+          "+",
+          90,
+          [
+            "/",
+            [
+              "*",
+              [
+                "get",
+                "suunta"
+              ],
+              180,
+              -0.0001
+            ],
+            [
+              "pi"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "poi",
+      "type": "symbol",
+      "source": "taustakartta",
+      "source-layer": "poi",
+      "filter": [
+        "in",
+        [
+          "get",
+          "kohdeluokka"
+        ],
+        [
+          "literal",
+          [
+            44600,
+            44800,
+            44900,
+            45000,
+            45300,
+            45500,
+            45710,
+            45800
+          ]
+        ]
+      ],
+      "layout": {
+        "icon-image": [
+          "match",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          44600,
+          "Sktli",
+          44800,
+          "Smasto",
+          44900,
+          "SRmm",
+          45000,
+          "Snt",
+          45300,
+          "Ssp",
+          45500,
+          "Stvoimala",
+          45800,
+          "Svesitorni",
+          ""
+        ],
+        "icon-size": [
+          "interpolate",
+          [
+            "exponential",
+            1.55
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.5,
+          20,
+          1
+        ],
+        "icon-allow-overlap": true
+      }
+    },
+    {
+      "id": "maasto_poi_kivi",
+      "type": "symbol",
+      "source": "taustakartta",
+      "source-layer": "maasto_piste",
+      "filter": [
+        "in",
+        [
+          "get",
+          "kohdeluokka"
+        ],
+        [
+          "literal",
+          [
+            34200,
+            34600,
+            38511,
+            38512,
+            38513
+          ]
+        ]
+      ],
+      "layout": {
+        "icon-image": [
+          "match",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          34200,
+          "Slo_Slo",
+          34600,
+          "Skivi",
+          38511,
+          "Skiva",
+          38512,
+          "Skivt",
+          38513,
+          "Skivi",
+          ""
+        ],
+        "icon-size": [
+          "interpolate",
+          [
+            "exponential",
+            1.55
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.5,
+          20,
+          1
+        ],
+        "icon-anchor": [
+          "match",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          [
+            34200,
+            34600
+          ],
+          "bottom",
+          [
+            38511
+          ],
+          "top",
+          "center"
+        ],
+        "icon-allow-overlap": true
+      }
+    },
+    {
+      "id": "maasto_poi_muut",
+      "type": "symbol",
+      "source": "taustakartta",
+      "source-layer": "maasto_piste",
+      "filter": [
+        "in",
+        [
+          "get",
+          "kohdeluokka"
+        ],
+        [
+          "literal",
+          [
+            35100,
+            36100,
+            36400,
+            38100,
+            72320,
+            72330,
+            72340
+          ]
+        ]
+      ],
+      "layout": {
+        "icon-image": [
+          "match",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          36100,
+          "Slahde",
+          36400,
+          "Svesikuoppa",
+          38100,
+          "Sksko",
+          [
+            35100,
+            72320
+          ],
+          "Spuu",
+          72330,
+          "SMjs",
+          72340,
+          "Sratiekpois",
+          ""
+        ],
+        "icon-size": [
+          "interpolate",
+          [
+            "exponential",
+            1.55
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.5,
+          20,
+          1
+        ],
+        "icon-allow-overlap": true
+      }
+    },
+    {
+      "id": "suojelualue-reunaviiva",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "alueraja",
+      "minzoom": 13,
+      "filter": [
+        "match",
+        [
+          "get",
+          "kohderyhma"
+        ],
+        [
+          74
+        ],
+        true,
+        false
+      ],
+      "paint": {
+        "line-color": "rgba(88, 190, 57, 1)",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          0.2,
+          16,
+          2.5
+        ],
+        "line-dasharray": [
+          3,
+          2,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "suojelualue-tekstit",
+      "type": "symbol",
+      "source": "taustakartta",
+      "source-layer": "alueraja",
+      "minzoom": 13,
+      "filter": [
+        "match",
+        [
+          "get",
+          "kohderyhma"
+        ],
+        [
+          74
+        ],
+        true,
+        false
+      ],
+      "layout": {
+        "text-field": "Luonnonsuojelualue",
+        "text-font": [
+          "Roboto Bold"
+        ],
+        "symbol-placement": "line",
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          11,
+          16,
+          13
+        ],
+        "symbol-z-order": "viewport-y",
+        "text-offset": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          [
+            "literal",
+            [
+              0,
+              0.75
+            ]
+          ],
+          14,
+          [
+            "literal",
+            [
+              0,
+              1.25
+            ]
+          ]
+        ],
+        "text-max-angle": 10,
+        "visibility": "visible"
+      },
+      "paint": {
+        "text-color": "rgba(23, 141, 17, 0.75)",
+        "text-halo-width": 1,
+        "text-halo-blur": 1
+      }
+    },
+    {
+      "id": "hallintorajat",
+      "type": "line",
+      "source": "taustakartta",
+      "source-layer": "hallintoalue",
+      "paint": {
+        "line-color": "#8668de",
+        "line-width": 1,
+        "line-opacity": 0.7,
+        "line-dasharray": [
+          2,
+          2,
+          10,
+          2
+        ]
+      }
+    },
+    {
+      "id": "tienimet",
+      "type": "symbol",
+      "source": "taustakartta",
+      "source-layer": "liikenne",
+      "filter": [
+        "all",
+        [
+          "\u003C",
+          "tasosijainti",
+          1
+        ]
+      ],
+      "layout": {
+        "text-field": "{nimi_suomi}        {nimi_ruotsi}",
+        "text-font": [
+          "Roboto Medium"
+        ],
+        "symbol-placement": "line",
+        "text-size": 18.666676
+      },
+      "paint": {
+        "text-color": "rgba(69, 86, 71, 1)",
+        "text-halo-color": "#fff",
+        "text-halo-blur": 1,
+        "text-halo-width": 2
+      }
+    },
+    {
+      "id": "vesisto_korkeus",
+      "type": "symbol",
+      "source": "taustakartta",
+      "source-layer": "korkeus",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "kohdeluokka"
+          ],
+          36291
+        ],
+        [
+          "==",
+          [
+            "get",
+            "kohderyhma"
+          ],
+          16
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "teksti"
+        ],
+        "text-font": [
+          "Roboto Italic"
+        ],
+        "text-size": 12
+      },
+      "paint": {
+        "text-halo-width": 2,
+        "text-halo-color": "rgba(255, 255, 255, 1)",
+        "text-color": "hsl(251, 71%, 50%)",
+        "text-halo-blur": 1
+      }
+    },
+    {
+      "id": "nimisto-maasto-vedet",
+      "type": "symbol",
+      "source": "taustakartta",
+      "source-layer": "nimisto",
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "teema"
+          ],
+          [
+            "Maasto",
+            "Vedet"
+          ],
+          true,
+          false
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "nimi_fin"
+          ],
+          [
+            "get",
+            "nimi_swe"
+          ],
+          [
+            "get",
+            "nimi_sme"
+          ],
+          [
+            "get",
+            "nimi_sms"
+          ],
+          [
+            "get",
+            "nimi_smn"
+          ]
+        ],
+        "text-font": [
+          "match",
+          [
+            "get",
+            "teema"
+          ],
+          "Vedet",
+          [
+            "literal",
+            [
+              "Roboto Italic"
+            ]
+          ],
+          "Maasto",
+          [
+            "literal",
+            [
+              "Roboto Italic"
+            ]
+          ],
+          [
+            "literal",
+            [
+              "Roboto Regular"
+            ]
+          ]
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "step",
+            [
+              "get",
+              "prioriteetti"
+            ],
+            26.66668,
+            3,
+            21.333344
+          ],
+          10,
+          [
+            "step",
+            [
+              "get",
+              "prioriteetti"
+            ],
+            26.66668,
+            4,
+            18.666676
+          ],
+          16,
+          [
+            "step",
+            [
+              "get",
+              "prioriteetti"
+            ],
+            29.333348,
+            5,
+            15.999998
+          ]
+        ],
+        "visibility": "visible"
+      },
+      "paint": {
+        "text-halo-width": 2,
+        "text-halo-color": "rgba(255, 255, 255, 1)",
+        "text-color": [
+          "match",
+          [
+            "get",
+            "teema"
+          ],
+          "Vedet",
+          "hsl(251, 71%, 50%)",
+          "hsl(0, 0%, 20%)"
+        ],
+        "text-halo-blur": 1
+      }
+    },
+    {
+      "id": "nimisto",
+      "type": "symbol",
+      "source": "taustakartta",
+      "source-layer": "nimisto",
+      "filter": [
+        "all",
+        [
+          "!",
+          [
+            "match",
+            [
+              "get",
+              "teema"
+            ],
+            [
+              "Maasto",
+              "Vedet"
+            ],
+            true,
+            false
+          ]
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "alaryhma"
+          ],
+          "Hallintoalueet"
+        ],
+        [
+          "match",
+          [
+            "get",
+            "laji"
+          ],
+          [
+            "Kansallispuisto",
+            "Luonnonpuisto"
+          ],
+          false,
+          true
+        ]
+      ],
+      "layout": {
+        "text-transform": [
+          "match",
+          [
+            "get",
+            "alaryhma"
+          ],
+          "Rautatieliikennepaikat",
+          "uppercase",
+          "none"
+        ],
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "nimi_fin"
+          ],
+          [
+            "get",
+            "nimi_swe"
+          ],
+          [
+            "get",
+            "nimi_sme"
+          ],
+          [
+            "get",
+            "nimi_sms"
+          ],
+          [
+            "get",
+            "nimi_smn"
+          ]
+        ],
+        "icon-ignore-placement": true,
+        "icon-allow-overlap": true,
+        "text-font": [
+          "Roboto Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "get",
+              "prioriteetti"
+            ],
+            1,
+            26.66668,
+            3,
+            21.333344
+          ],
+          10,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "get",
+              "prioriteetti"
+            ],
+            5,
+            21.333344,
+            7,
+            17.333342
+          ],
+          14,
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "get",
+              "prioriteetti"
+            ],
+            5,
+            29.333348,
+            10,
+            15.999998
+          ]
+        ]
+      },
+      "paint": {
+        "text-halo-width": 2,
+        "text-halo-color": "rgba(255, 255, 255, 1)",
+        "text-color": [
+          "match",
+          [
+            "get",
+            "teema"
+          ],
+          "Vedet",
+          "hsl(251, 71%, 50%)",
+          "Suojellut kohteet",
+          "hsl(117, 79%, 31%)",
+          "hsl(0, 0%, 15%)"
+        ],
+        "text-halo-blur": 1
+      }
+    },
+    {
+      "id": "nimisto_kunnat",
+      "type": "symbol",
+      "source": "taustakartta",
+      "source-layer": "nimisto",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "alaryhma"
+          ],
+          "Hallintoalueet"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "laji"
+          ],
+          "Kunta"
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "nimi_fin"
+          ],
+          [
+            "get",
+            "nimi_swe"
+          ],
+          [
+            "get",
+            "nimi_sme"
+          ],
+          [
+            "get",
+            "nimi_sms"
+          ],
+          [
+            "get",
+            "nimi_smn"
+          ]
+        ],
+        "icon-ignore-placement": false,
+        "icon-allow-overlap": false,
+        "text-size": [
+          "interpolate",
+          [
+            "exponential",
+            1.35
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          21.333344,
+          14,
+          37.333352
+        ],
+        "text-font": [
+          "step",
+          [
+            "zoom"
+          ],
+          [
+            "literal",
+            [
+              "Roboto Regular"
+            ]
+          ],
+          6,
+          [
+            "literal",
+            [
+              "Roboto Bold"
+            ]
+          ]
+        ]
+      },
+      "paint": {
+        "text-halo-width": 2,
+        "text-halo-color": "rgb(255, 255, 255)",
+        "text-color": "hsl(0, 0%, 25%)",
+        "text-halo-blur": 1
+      }
+    }
+  ],
+  "id": "NLS-Basemap"
+}

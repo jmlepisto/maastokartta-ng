@@ -1,0 +1,19 @@
+[package]
+name = "maastokartta-ng-backend"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+actix-web = "4"
+actix-cors = "0.6"
+reqwest = { version = "0.11", default-features = false, features = [
+    "rustls-tls",
+    "stream",
+] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+dotenv = "0.15"
+futures-util = "0.3"
+moka = { version = "0.12.10", features = ["sync"] }
+env_logger = "0.11.8"
+log = "0.4.27"
+bytes = "1.10.1"
